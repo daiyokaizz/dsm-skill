@@ -2,7 +2,7 @@
 
 [简体中文](SECURITY.zh-CN.md)
 
-This preview is for controlled evaluation. Keep the local client, OS account, configuration directory, installation path and parent directories trusted. Do not give an AI client unrestricted shell or filesystem access to the service account. Anyone able to run commands as that account may be able to use credentials or alter local audit records.
+This beta is for controlled evaluation. Keep the local client, OS account, configuration directory, installation path and parent directories trusted. Do not give an AI client unrestricted shell or filesystem access to the service account. Anyone able to run commands as that account may be able to use credentials or alter local audit records.
 
 ## Boundaries
 
@@ -14,6 +14,6 @@ This preview is for controlled evaluation. Keep the local client, OS account, co
 
 ## Private reporting
 
-No public intake channel is active during private review. Use the existing private channel through which the maintainer provided this copy. If no such channel exists, withhold sensitive details until a private reporting route is confirmed. Never use public issues for vulnerability reports. Share only a version, affected component, potential impact and a synthetic reproduction. Do not send credentials, real endpoints, logs, screenshots, private files or device identifiers.
+Use GitHub’s **Security → Report a vulnerability** if available. If no such channel exists, withhold sensitive details until a private reporting route is confirmed. Never use public issues for vulnerability reports. Share only a version, affected component, potential impact and a synthetic reproduction. Do not send credentials, real endpoints, logs, screenshots, private files or device identifiers.
 
 If credentials may be exposed, isolate the affected client, stop automated retries and have the DSM administrator revoke sessions, devices and affected credentials. Deleting a local entry alone does not revoke remote access.

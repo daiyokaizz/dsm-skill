@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Security](SECURITY.md) · [Local checks](CONTRIBUTING.md)
 
-**0.1 Beta · Private preview · [Apache-2.0](LICENSE)**
+**0.1.0b1 · Public beta · [Apache-2.0](LICENSE)**
 
 Check Synology NAS health, storage and network activity from an AI client. dsm-skill runs on your computer and requires no package on the NAS. This is an independent project.
 
@@ -19,7 +19,7 @@ After connecting MCP, try asking “Which volumes are nearly full? Show usage pe
 | Where is a file? | `dsm.file.search` | Only directories allowed by both DSM and local policy. Disabled by default |
 | Which VMs are running? | `dsm.vm.list` | Requires VMM inspection rights |
 
-**Access limits** · Configured MCP and local HTTP expose 13 read-only tools. The operator CLI includes separately gated writes. Keep write roots empty during the preview and avoid granting AI clients unrestricted shell access. Use the sandbox only with synthetic data.
+**Access limits** · Configured MCP and local HTTP expose 13 read-only tools. The operator CLI includes separately gated writes. Keep write roots empty during the beta and avoid granting AI clients unrestricted shell access. Use the sandbox only with synthetic data.
 
 <a id="demo"></a>
 
@@ -66,7 +66,7 @@ After reviewing what the AI provider may receive, start with `dsm.capabilities`.
 - If login fails, stop retries. Check the OS credential store, certificate chain, account and application rights. Never bypass TLS or MFA. After a DSM password change, use `"$DSM" credential update observe` or replace observe with files. Restart clients.
 - Disconnect the client and stop services. To forget local credentials, run `"$DSM" credential remove observe` and `"$DSM" credential remove files` before removing the environment. Confirm references are not shared. Remove only your own virtual environment. Review remaining configuration, key files and audit retention separately. Local removal does not revoke DSM sessions.
 
-The local preview has been exercised with synthetic and loopback services. It does not certify your NAS, network, CPU architecture or desktop key store. No public release has been made.
+The beta has been exercised with synthetic and loopback services. It does not certify your NAS, network, CPU architecture or desktop key store.
 
 ## Verification scope
 
