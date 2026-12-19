@@ -83,6 +83,16 @@ def check_archives(folder, installed):
         }
         if expected != packaged:
             raise ValueError("Missing required package files")
+        license_text = (root.parents[1] / "LICENSE").read_bytes()
+        licenses = [n for n in archive.namelist() if n.endswith(".dist-info/licenses/LICENSE")]
+        license_file = sdist.extractfile(source.name.removesuffix(".tar.gz") + "/LICENSE")
+        if (
+            len(licenses) != 1
+            or archive.read(licenses[0]) != license_text
+            or license_file is None
+            or license_file.read() != license_text
+        ):
+            raise ValueError("Missing or inconsistent license")
         for asset in packaged:
             path = "synology_dsm/" + asset
             data = archive.read(path)
@@ -100,6 +110,8 @@ def check_archives(folder, installed):
 def main(folder):
     from synology_dsm.transports import cli, console, http, mcp
 
+    if metadata.metadata("synology-dsm-skill").get("License-Expression") != "Apache-2.0":
+        raise ValueError("Unexpected package license")
     version = metadata.version("synology-dsm-skill")
     if not Path(cli.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()):
         raise ValueError("Expected an installation in this Python environment")

@@ -9,6 +9,7 @@ FILES = {
     ".github/workflows/ci.yml",
     "pyproject.toml",
     "SKILL.md",
+    "LICENSE",
     "CONTRIBUTING.md",
     "README.md",
     "README.zh-CN.md",

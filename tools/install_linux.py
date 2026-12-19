@@ -27,6 +27,7 @@ def install(destination, wheels):
         with tempfile.TemporaryDirectory() as work:
             # Avoid copying the checkout's local config, build tree, tests or virtualenv.
             shutil.copyfile(source / "pyproject.toml", Path(work) / "pyproject.toml")
+            shutil.copyfile(source / "LICENSE", Path(work) / "LICENSE")
             package = Path("src/synology_dsm")
             shutil.copytree(
                 source / package,

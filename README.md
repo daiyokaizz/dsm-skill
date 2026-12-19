@@ -1,8 +1,8 @@
-# DSM Skill
+# dsm-skill
 
 [简体中文](README.zh-CN.md) · [Security](SECURITY.md) · [Local checks](CONTRIBUTING.md)
 
-**0.1 Beta · local preview.** A Python service for inspecting a Synology NAS from an MCP client. It runs on the operator's computer. No agent or package is installed on the NAS. This is an independent project. Publication and license selection are pending.
+**0.1 Beta · private preview.** A Python service for inspecting a Synology NAS from an MCP client. It runs on the operator's computer. No agent or package is installed on the NAS. This is an independent project. The project is licensed under [Apache-2.0](LICENSE) and remains private during testing.
 
 Ask for a health summary, current CPU and memory use, disk temperatures, volume capacity or network rates. The configured MCP server exposes 13 read-only tools. File search and inline reads require an explicitly allowed directory. VM inspection requires compatible VMM permissions. Missing observations remain unknown.
 
@@ -50,4 +50,4 @@ After reviewing what the AI provider may receive, start with `dsm.capabilities`.
 - If login fails, stop retries. Check the OS credential store, certificate chain, account and application rights. Never bypass TLS or MFA. After a DSM password change, use `"$DSM" credential update observe` or replace observe with files. Restart clients.
 - Disconnect the client and stop services. To forget local credentials, run `"$DSM" credential remove observe` and `"$DSM" credential remove files` before removing the environment. Confirm references are not shared. Remove only your own virtual environment. Review remaining configuration, key files and audit retention separately. Local removal does not revoke DSM sessions.
 
-The local preview has been exercised with synthetic and loopback services. It does not certify your NAS, network, CPU architecture or desktop key store. No hosted workflow or public release has been initiated.
+The local preview has been exercised with synthetic and loopback services. It does not certify your NAS, network, CPU architecture or desktop key store. No public release has been made.

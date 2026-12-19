@@ -1,10 +1,12 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "synology-dsm-skill"
 version = "0.1.0b1"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 description = "Read-only DSM monitoring and scoped file access over MCP, with a local operator CLI"
 requires-python = ">=3.12"
 dependencies = ["pywin32>=306; sys_platform == 'win32'", "pydantic>=2.12,<3", "typer>=0.15,<1", "python-ulid>=3,<4",

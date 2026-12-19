@@ -2,7 +2,7 @@
 
 [English overview](README.md) · [中文说明](README.zh-CN.md)
 
-This repository is a local preview. A license and private reporting channel must be selected before inviting public contributions. Do not send patches, logs or real configuration to a public forum during this phase.
+This private preview uses the [Apache-2.0 license](LICENSE). A private reporting channel must be selected before inviting public contributions. Do not send patches, logs or real configuration to a public forum during this phase.
 
 Use Python 3.12 or 3.13 and Node.js. Use a fresh virtual environment and synthetic data. Dependency installation requires a trusted package source. No NAS, cloud account or DSM credentials are needed.
 
@@ -30,7 +30,7 @@ The tests named `live_*` exercise the configured transport against local fixture
 
 ## 中文检查说明
 
-本仓库处于本地预览阶段。确定许可证与私密报告渠道前，暂不公开征集贡献。使用 Python 3.12 或 3.13、Node.js、全新虚拟环境和可信软件源执行上面的命令。构建前确保 dist 下没有旧包。
+本仓库采用 [Apache-2.0 许可证](LICENSE)，目前处于私有预发布阶段。确定私密报告渠道前，暂不公开征集贡献。使用 Python 3.12 或 3.13、Node.js、全新虚拟环境和可信软件源执行上面的命令。构建前确保 dist 下没有旧包。
 
 提交前核对每个暂存文件及完整差异，检查文件清单，分别扫描候选目录和 Git 历史。扫描通过不能代替人工复核。禁止加入真实设备返回值、网络采集数据、用户配置、凭据、审计日志或可识别个人的信息。
 
