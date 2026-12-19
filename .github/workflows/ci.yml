@@ -44,13 +44,30 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
+      - name: Create a private Python environment
+        run: |
+          umask 077
+          python -m venv "$RUNNER_TEMP/dsm-venv"
+          echo "$RUNNER_TEMP/dsm-venv/bin" >> "$GITHUB_PATH"
       - name: Build and install from the wheel
         run: |
+          umask 077
           python -m pip install build
           python -m build
           python -I tools/check_distribution.py --normalize-sdist dist
           python -c "import pathlib,subprocess,sys; wheel,=pathlib.Path('dist').glob('*.whl'); subprocess.check_call([sys.executable,'-m','pip','install',str(wheel)+'[test]'])"
           python -m pip check
+          python -I - <<'PYTHON'
+          import os, pathlib, stat, sys
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "dsm-venv"
+          launcher = root / "bin" / "dsm"
+          if pathlib.Path(sys.prefix) != root:
+              raise SystemExit("Unexpected environment")
+          info = launcher.lstat()
+          print("Launcher permissions", oct(stat.S_IMODE(info.st_mode)))
+          if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022:
+              raise SystemExit("Unsafe launcher permissions")
+          PYTHON
           python -I tools/check_distribution.py dist
       - name: Check source, dashboard and schemas
         run: |
