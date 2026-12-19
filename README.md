@@ -2,16 +2,26 @@
 
 [简体中文](README.zh-CN.md) · [Security](SECURITY.md) · [Local checks](CONTRIBUTING.md)
 
-**0.1 Beta · private preview.** A Python service for inspecting a Synology NAS from an MCP client. It runs on the operator's computer. No agent or package is installed on the NAS. This is an independent project. The project is licensed under [Apache-2.0](LICENSE) and remains private during testing.
+**0.1 Beta · Private preview · [Apache-2.0](LICENSE)**
 
-Ask for a health summary, current CPU and memory use, disk temperatures, volume capacity or network rates. The configured MCP server exposes 13 read-only tools. File search and inline reads require an explicitly allowed directory. VM inspection requires compatible VMM permissions. Missing observations remain unknown.
+Check Synology NAS health, storage and network activity from an AI client. dsm-skill runs on your computer and requires no package on the NAS. This is an independent project.
 
-| Mode | Data and limits |
-| --- | --- |
-| No configuration | Bundled examples. No NAS connection. |
-| MCP stdio or local HTTP with `--config` | Read-only calls over HTTPS. No approval, write, delete or admin tools. |
-| Local operator CLI | Also contains separately gated write commands. The setup wizard creates no write grants. Leave write roots empty for this preview. |
-| Explicit sandbox | Simulated actions on synthetic data. Never combine it with a real configuration. |
+> **Without a configuration, queries use synthetic data and never contact a NAS.**
+
+After connecting MCP, try asking “Which volumes are nearly full? Show usage percentages and disk temperatures. List any missing readings or permissions separately.”
+
+[Try the demo](#demo) · [Connect MCP](#connect) · [Troubleshooting](#troubleshooting-and-removal)
+
+| Question | MCP tool | Scope |
+| --- | --- | --- |
+| What can I inspect? | `dsm.capabilities` | Check available operations and directory limits first |
+| Is my NAS healthy? | `dsm.health.report` | CPU, memory, volume usage, disk temperatures and network rates. Missing readings stay unknown |
+| Where is a file? | `dsm.file.search` | Only directories allowed by both DSM and local policy. Disabled by default |
+| Which VMs are running? | `dsm.vm.list` | Requires VMM inspection rights |
+
+**Access limits** · Configured MCP and local HTTP expose 13 read-only tools. The operator CLI includes separately gated writes. Keep write roots empty during the preview and avoid granting AI clients unrestricted shell access. Use the sandbox only with synthetic data.
+
+<a id="demo"></a>
 
 ## Try it without a NAS
 
@@ -25,7 +35,13 @@ CFG="$HOME/.config/dsm-skill/config.local.yaml"
 "$DSM" health report
 ```
 
-The last two commands use synthetic data. On macOS, use `python3.13 -m venv .venv` followed by `.venv/bin/python -m pip install .` and set `DSM="$PWD/.venv/bin/dsm"`. Set CFG as above. Keep using the same shell or set these variables again.
+Both queries should return `"ok": true` and `SYNTHETIC_DATA`. Look at `data.overall` in the health report for the example status. No credentials or NAS connection are needed.
+
+For Python 3.12, substitute `python3.12` for `python3.13`. Skip installation if already installed. The installer refuses to overwrite an existing environment.
+
+On macOS, use `python3.13 -m venv .venv` followed by `.venv/bin/python -m pip install .` and set `DSM="$PWD/.venv/bin/dsm"`. Set CFG as above. Keep using the same shell or set these variables again.
+
+<a id="connect"></a>
 
 ## Connect a client
 
@@ -51,3 +67,7 @@ After reviewing what the AI provider may receive, start with `dsm.capabilities`.
 - Disconnect the client and stop services. To forget local credentials, run `"$DSM" credential remove observe` and `"$DSM" credential remove files` before removing the environment. Confirm references are not shared. Remove only your own virtual environment. Review remaining configuration, key files and audit retention separately. Local removal does not revoke DSM sessions.
 
 The local preview has been exercised with synthetic and loopback services. It does not certify your NAS, network, CPU architecture or desktop key store. No public release has been made.
+
+## Verification scope
+
+A fresh Linux ARM64 container with Python 3.13, a non-root user and offline wheels covered installation, encrypted file credentials, MCP startup, default denial and local audit. CI tests Python 3.12 and 3.13 on Ubuntu and macOS. Windows validation is pending.
