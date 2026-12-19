@@ -1,0 +1,731 @@
+{
+  "$defs": {
+    "Cache": {
+      "additionalProperties": false,
+      "properties": {
+        "age_ms": {
+          "minimum": 0,
+          "title": "Age Ms",
+          "type": "integer"
+        },
+        "hit": {
+          "title": "Hit",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hit",
+        "age_ms"
+      ],
+      "title": "Cache",
+      "type": "object"
+    },
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_ARGUMENT",
+            "TARGET_UNKNOWN",
+            "CONNECTION_FAILED",
+            "TIMEOUT",
+            "AUTH_FAILED",
+            "AUTH_ACCOUNT_BLOCKED",
+            "AUTH_OTP_REQUIRED",
+            "AUTH_PASSWORD_EXPIRED",
+            "AUTH_EXPIRED",
+            "TLS_ERROR",
+            "PERMISSION_DENIED",
+            "POLICY_DENIED",
+            "CONFIRMATION_REQUIRED",
+            "CONFIRMATION_INVALID",
+            "CAPABILITY_UNAVAILABLE",
+            "BUSY",
+            "ALREADY_EXISTS",
+            "NOT_FOUND",
+            "CONFLICT",
+            "READ_ONLY",
+            "QUOTA_EXCEEDED",
+            "IO_ERROR",
+            "NO_SPACE",
+            "API_VERSION_UNSUPPORTED",
+            "DSM_ERROR",
+            "PARTIAL_FAILURE",
+            "INTEGRITY_ERROR",
+            "TRANSFER_INTERRUPTED",
+            "INTERNAL_ERROR"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Details"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "upstream": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Upstream"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Error",
+      "type": "object"
+    },
+    "IPv4": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "prefix_len": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Prefix Len"
+        },
+        "source": {
+          "default": "unknown",
+          "enum": [
+            "dhcp",
+            "static",
+            "unknown"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "prefix_len"
+      ],
+      "title": "IPv4",
+      "type": "object"
+    },
+    "IPv6": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "prefix_len": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Prefix Len"
+        },
+        "scope": {
+          "default": "unknown",
+          "enum": [
+            "global",
+            "link",
+            "unknown"
+          ],
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "prefix_len"
+      ],
+      "title": "IPv6",
+      "type": "object"
+    },
+    "NetworkInterface": {
+      "additionalProperties": false,
+      "properties": {
+        "duplex": {
+          "enum": [
+            "full",
+            "half",
+            "unknown"
+          ],
+          "title": "Duplex",
+          "type": "string"
+        },
+        "gateway": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gateway"
+        },
+        "ipv4": {
+          "items": {
+            "$ref": "#/$defs/IPv4"
+          },
+          "title": "Ipv4",
+          "type": "array"
+        },
+        "ipv6": {
+          "items": {
+            "$ref": "#/$defs/IPv6"
+          },
+          "title": "Ipv6",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "physical",
+            "bond",
+            "vlan",
+            "bridge",
+            "ovs",
+            "virtual",
+            "pppoe",
+            "vpn",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "mac": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mac"
+        },
+        "members": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "mtu": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mtu"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "rx_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rx Bytes"
+        },
+        "rx_bytes_per_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rx Bytes Per S"
+        },
+        "speed_mbps": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Speed Mbps"
+        },
+        "state": {
+          "enum": [
+            "up",
+            "down",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "tx_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tx Bytes"
+        },
+        "tx_bytes_per_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tx Bytes Per S"
+        },
+        "vlan_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vlan Id"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "mac",
+        "state",
+        "speed_mbps",
+        "duplex",
+        "mtu",
+        "ipv4",
+        "rx_bytes_per_s",
+        "tx_bytes_per_s"
+      ],
+      "title": "NetworkInterface",
+      "type": "object"
+    },
+    "NetworkOverview": {
+      "additionalProperties": false,
+      "properties": {
+        "default_gateway_v4": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Default Gateway V4"
+        },
+        "default_gateway_v6": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Default Gateway V6"
+        },
+        "dns_servers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dns Servers",
+          "type": "array"
+        },
+        "hostname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hostname"
+        },
+        "interfaces": {
+          "items": {
+            "$ref": "#/$defs/NetworkInterface"
+          },
+          "title": "Interfaces",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hostname",
+        "default_gateway_v4",
+        "default_gateway_v6",
+        "dns_servers",
+        "interfaces"
+      ],
+      "title": "NetworkOverview",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A-webapi",
+            "A-snmp",
+            "B"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "domain",
+        "tier",
+        "observed_at"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Upstream": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Api"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Code"
+        },
+        "family": {
+          "enum": [
+            "common",
+            "info",
+            "auth",
+            "file_station",
+            "vmm",
+            "docker",
+            "core",
+            "storage",
+            "dsm",
+            "other",
+            "snmp",
+            "http"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Http Status"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/UpstreamItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        }
+      },
+      "required": [
+        "family",
+        "api",
+        "method",
+        "code",
+        "http_status",
+        "items"
+      ],
+      "title": "Upstream",
+      "type": "object"
+    },
+    "UpstreamItem": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "integer"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Path"
+        }
+      },
+      "required": [
+        "code",
+        "path"
+      ],
+      "title": "UpstreamItem",
+      "type": "object"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Warning",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cache": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Cache"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NetworkOverview"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Observed At"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "request_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "tool": {
+      "title": "Tool",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/Warning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ok",
+    "target",
+    "tool",
+    "request_id",
+    "observed_at",
+    "duration_ms",
+    "data",
+    "error",
+    "warnings",
+    "provenance"
+  ],
+  "title": "ToolResult[NetworkOverview]",
+  "type": "object"
+}

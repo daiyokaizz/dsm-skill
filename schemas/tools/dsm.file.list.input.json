@@ -1,0 +1,89 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "limit": {
+      "default": 200,
+      "maximum": 1000,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "path": {
+      "anyOf": [
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Path"
+    },
+    "pattern": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pattern"
+    },
+    "sort_by": {
+      "default": "name",
+      "enum": [
+        "name",
+        "size",
+        "mtime"
+      ],
+      "title": "Sort By",
+      "type": "string"
+    },
+    "sort_dir": {
+      "default": "asc",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "title": "Sort Dir",
+      "type": "string"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "type": {
+      "default": "all",
+      "enum": [
+        "all",
+        "file",
+        "dir"
+      ],
+      "title": "Type",
+      "type": "string"
+    }
+  },
+  "title": "ListFiles",
+  "type": "object"
+}

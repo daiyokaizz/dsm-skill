@@ -1,0 +1,10 @@
+{
+  "demo":        ["available", "available", "available"],
+  "missing":     ["available", "unavailable/not_installed", "unavailable/not_installed"],
+  "denied":      ["unavailable/permission_denied", "available", "available"],
+  "auth-failed": ["unknown/auth_failed", "unknown/auth_failed", "unknown/auth_failed"],
+  "unsupported": ["unavailable/version_unsupported", "unavailable/not_installed", "unavailable/not_installed"],
+  "timeout":     ["available", "unknown/probe_failed", "available"],
+  "stopped":     ["available", "available", "unavailable/package_stopped"],
+  "partial":     ["unavailable/disabled_by_policy", "degraded", "unavailable/not_configured"]
+}

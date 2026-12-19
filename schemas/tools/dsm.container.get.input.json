@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "include_stats": {
+      "default": true,
+      "title": "Include Stats",
+      "type": "boolean"
+    },
+    "name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "GetContainer",
+  "type": "object"
+}

@@ -1,0 +1,757 @@
+{
+  "$defs": {
+    "Cache": {
+      "additionalProperties": false,
+      "properties": {
+        "age_ms": {
+          "minimum": 0,
+          "title": "Age Ms",
+          "type": "integer"
+        },
+        "hit": {
+          "title": "Hit",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hit",
+        "age_ms"
+      ],
+      "title": "Cache",
+      "type": "object"
+    },
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_ARGUMENT",
+            "TARGET_UNKNOWN",
+            "CONNECTION_FAILED",
+            "TIMEOUT",
+            "AUTH_FAILED",
+            "AUTH_ACCOUNT_BLOCKED",
+            "AUTH_OTP_REQUIRED",
+            "AUTH_PASSWORD_EXPIRED",
+            "AUTH_EXPIRED",
+            "TLS_ERROR",
+            "PERMISSION_DENIED",
+            "POLICY_DENIED",
+            "CONFIRMATION_REQUIRED",
+            "CONFIRMATION_INVALID",
+            "CAPABILITY_UNAVAILABLE",
+            "BUSY",
+            "ALREADY_EXISTS",
+            "NOT_FOUND",
+            "CONFLICT",
+            "READ_ONLY",
+            "QUOTA_EXCEEDED",
+            "IO_ERROR",
+            "NO_SPACE",
+            "API_VERSION_UNSUPPORTED",
+            "DSM_ERROR",
+            "PARTIAL_FAILURE",
+            "INTEGRITY_ERROR",
+            "TRANSFER_INTERRUPTED",
+            "INTERNAL_ERROR"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Details"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "upstream": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Upstream"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Error",
+      "type": "object"
+    },
+    "Fan": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "normal",
+            "failed",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "Fan",
+      "type": "object"
+    },
+    "Package": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "status": {
+          "enum": [
+            "running",
+            "stopped",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "version",
+        "status"
+      ],
+      "title": "Package",
+      "type": "object"
+    },
+    "Processor": {
+      "additionalProperties": false,
+      "properties": {
+        "clock_mhz": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Clock Mhz"
+        },
+        "cores": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cores"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model"
+        }
+      },
+      "required": [
+        "model",
+        "cores",
+        "clock_mhz"
+      ],
+      "title": "Processor",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A-webapi",
+            "A-snmp",
+            "B"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "domain",
+        "tier",
+        "observed_at"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "SystemOverview": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu": {
+          "$ref": "#/$defs/Processor"
+        },
+        "dsm": {
+          "$ref": "#/$defs/Version"
+        },
+        "fans": {
+          "items": {
+            "$ref": "#/$defs/Fan"
+          },
+          "title": "Fans",
+          "type": "array"
+        },
+        "hostname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hostname"
+        },
+        "memory_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Memory Bytes"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model"
+        },
+        "packages": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Package"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Packages"
+        },
+        "power_status": {
+          "default": "unknown",
+          "enum": [
+            "normal",
+            "failed",
+            "unknown"
+          ],
+          "title": "Power Status",
+          "type": "string"
+        },
+        "serial": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Serial"
+        },
+        "system_partition_status": {
+          "default": "unknown",
+          "enum": [
+            "normal",
+            "failed",
+            "unknown"
+          ],
+          "title": "System Partition Status",
+          "type": "string"
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Temperature C"
+        },
+        "temperature_warning": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Temperature Warning"
+        },
+        "thermal_status": {
+          "default": "unknown",
+          "enum": [
+            "normal",
+            "failed",
+            "unknown"
+          ],
+          "title": "Thermal Status",
+          "type": "string"
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timezone"
+        },
+        "update_available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Update Available"
+        },
+        "uptime_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Uptime S"
+        }
+      },
+      "required": [
+        "hostname",
+        "model",
+        "dsm",
+        "uptime_s",
+        "timezone",
+        "cpu",
+        "memory_bytes",
+        "temperature_c",
+        "temperature_warning"
+      ],
+      "title": "SystemOverview",
+      "type": "object"
+    },
+    "Upstream": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Api"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Code"
+        },
+        "family": {
+          "enum": [
+            "common",
+            "info",
+            "auth",
+            "file_station",
+            "vmm",
+            "docker",
+            "core",
+            "storage",
+            "dsm",
+            "other",
+            "snmp",
+            "http"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Http Status"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/UpstreamItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        }
+      },
+      "required": [
+        "family",
+        "api",
+        "method",
+        "code",
+        "http_status",
+        "items"
+      ],
+      "title": "Upstream",
+      "type": "object"
+    },
+    "UpstreamItem": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "integer"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Path"
+        }
+      },
+      "required": [
+        "code",
+        "path"
+      ],
+      "title": "UpstreamItem",
+      "type": "object"
+    },
+    "Version": {
+      "additionalProperties": false,
+      "properties": {
+        "build": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Build"
+        },
+        "update": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Update"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        },
+        "version_string": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version String"
+        }
+      },
+      "required": [
+        "version",
+        "build",
+        "update",
+        "version_string"
+      ],
+      "title": "Version",
+      "type": "object"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Warning",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cache": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Cache"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SystemOverview"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Observed At"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "request_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "tool": {
+      "title": "Tool",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/Warning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ok",
+    "target",
+    "tool",
+    "request_id",
+    "observed_at",
+    "duration_ms",
+    "data",
+    "error",
+    "warnings",
+    "provenance"
+  ],
+  "title": "ToolResult[SystemOverview]",
+  "type": "object"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "synology-dsm": {
+      "command": "/absolute/path/to/venv/bin/dsm",
+      "args": ["mcp", "--config", "/absolute/path/to/config.local.yaml"]
+    }
+  }
+}

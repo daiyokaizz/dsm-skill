@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "start",
+        "stop",
+        "restart"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "wait_s": {
+      "default": 0,
+      "maximum": 120,
+      "minimum": 0,
+      "title": "Wait S",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name",
+    "action"
+  ],
+  "title": "ContainerAction",
+  "type": "object"
+}

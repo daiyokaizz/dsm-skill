@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DSM Skill · 只读监控</title>
+    <link rel="stylesheet" href="/console.css" />
+    <script defer src="/console.js"></script>
+  </head>
+  <body>
+    <main id="login">
+      <form id="signin">
+        <div class="brand"></div>
+        <h1>本地只读监控</h1>
+        <p>输入启动终端中的一次性登录码。请勿输入 DSM 密码。</p>
+        <label
+          >一次性登录码<input
+            type="password"
+            name="ticket"
+            required
+            autocomplete="off"
+            maxlength="32"
+            minlength="32"
+            spellcheck="false"
+        /></label>
+        <button class="primary">进入控制台</button>
+        <p role="alert" id="loginError"></p>
+      </form>
+    </main>
+    <div id="shell" hidden>
+      <aside>
+        <div class="brand"></div>
+        <section class="device">
+          <div id="machine"></div>
+          <div>
+            <b id="model">NAS 设备</b><small id="version">只读连接</small>
+          </div>
+        </section>
+        <nav aria-label="控制台"></nav>
+        <footer>
+          <div id="lock"></div>
+          <small>会话剩余 <span id="remain"></span></small
+          ><button id="exit">退出控制台</button>
+        </footer>
+      </aside>
+      <main class="workspace">
+        <header>
+          <div class="heading">
+            <h1 id="title"></h1>
+            <span id="badge">只读</span>
+          </div>
+          <div class="toolbar">
+            <span id="stamp"></span
+            ><label id="auto"
+              ><select id="period" aria-label="自动刷新间隔">
+                <option value="0">手动刷新</option>
+                <option value="60">每 1 分钟</option>
+                <option value="300">每 5 分钟</option>
+              </select></label
+            ><button class="primary" id="refresh"></button>
+          </div>
+        </header>
+        <div id="error" role="alert" hidden></div>
+        <div id="view"></div>
+        <p id="footnote"></p>
+      </main>
+    </div>
+    <dialog aria-labelledby="dialogTitle"></dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

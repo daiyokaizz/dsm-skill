@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "conflict_policy": {
+      "default": "fail",
+      "enum": [
+        "fail",
+        "skip"
+      ],
+      "title": "Conflict Policy",
+      "type": "string"
+    },
+    "parents": {
+      "default": false,
+      "title": "Parents",
+      "type": "boolean"
+    },
+    "path": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Path",
+      "type": "string"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "Mkdir",
+  "type": "object"
+}

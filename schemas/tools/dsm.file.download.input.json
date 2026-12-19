@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "Inline": {
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "default": "text",
+          "enum": [
+            "text",
+            "base64"
+          ],
+          "title": "Encoding",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inline",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_bytes": {
+          "default": 65536,
+          "exclusiveMinimum": 0,
+          "maximum": 1048576,
+          "title": "Max Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Inline",
+      "type": "object"
+    },
+    "Local": {
+      "additionalProperties": false,
+      "properties": {
+        "conflict_policy": {
+          "default": "fail",
+          "enum": [
+            "fail",
+            "skip",
+            "overwrite"
+          ],
+          "title": "Conflict Policy",
+          "type": "string"
+        },
+        "kind": {
+          "const": "local",
+          "title": "Kind",
+          "type": "string"
+        },
+        "local_path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Local Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "local_path"
+      ],
+      "title": "Local",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "destination": {
+      "discriminator": {
+        "mapping": {
+          "inline": "#/$defs/Inline",
+          "local": "#/$defs/Local"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Inline"
+        },
+        {
+          "$ref": "#/$defs/Local"
+        }
+      ],
+      "title": "Destination"
+    },
+    "path": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Path",
+      "type": "string"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "verify": {
+      "default": "md5",
+      "enum": [
+        "md5",
+        "size",
+        "none"
+      ],
+      "title": "Verify",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "destination"
+  ],
+  "title": "Download",
+  "type": "object"
+}

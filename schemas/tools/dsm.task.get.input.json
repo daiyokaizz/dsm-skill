@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "task_id": {
+      "pattern": "^[A-Z2-7]{26}$",
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id"
+  ],
+  "title": "GetTask",
+  "type": "object"
+}

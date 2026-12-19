@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synology-dsm-skill"
+version = "0.1.0b1"
+description = "Read-only DSM monitoring and scoped file access over MCP, with a local operator CLI"
+requires-python = ">=3.12"
+dependencies = ["pywin32>=306; sys_platform == 'win32'", "pydantic>=2.12,<3", "typer>=0.15,<1", "python-ulid>=3,<4",
+                "cryptography>=44", "keyring>=25; sys_platform != 'darwin'",
+                "keyring==25.7.0; sys_platform == 'darwin'", "PyYAML>=6.0.2", "rfc8785>=0.1.4,<1",
+                "fastapi>=0.115,<1", "mcp>=1.30,<2", "uvicorn>=0.35,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "httpx>=0.28,<1", "jsonschema>=4.20,<5", "ruff>=0.8,<1"]
+
+[project.scripts]
+dsm = "synology_dsm.transports.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"synology_dsm.projection" = ["monitor.yaml"]
+"synology_dsm.transports" = ["console_ui/*.html", "console_ui/*.css", "console_ui/*.js"]
+"synology_dsm.sources" = ["synthetic.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "include_stats": {
+      "default": false,
+      "title": "Include Stats",
+      "type": "boolean"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "enum": [
+            "running",
+            "stopped",
+            "restarting",
+            "paused",
+            "created",
+            "dead",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "State"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    }
+  },
+  "title": "ListContainers",
+  "type": "object"
+}

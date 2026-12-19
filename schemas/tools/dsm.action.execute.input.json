@@ -1,0 +1,15 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action_id": {
+      "pattern": "^[A-Z2-7]{26}$",
+      "title": "Action Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "action_id"
+  ],
+  "title": "Execute",
+  "type": "object"
+}

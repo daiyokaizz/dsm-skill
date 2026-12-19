@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "paths": {
+      "items": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Paths",
+      "type": "array"
+    },
+    "recursive": {
+      "default": false,
+      "title": "Recursive",
+      "type": "boolean"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    }
+  },
+  "required": [
+    "paths"
+  ],
+  "title": "Delete",
+  "type": "object"
+}

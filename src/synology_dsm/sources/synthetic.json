@@ -1,0 +1,37 @@
+{
+  "kind": "synthetic",
+  "default_target": "demo",
+  "inventories": {
+    "standard": {
+      "entry": {
+        "SYNO.API.Auth": {"path": "entry.cgi", "minVersion": 1, "maxVersion": 6},
+        "SYNO.FileStation.List": {"path": "entry.cgi", "minVersion": 1, "maxVersion": 2, "requestFormat": "JSON"},
+        "SYNO.Virtualization.API.Guest": {"path": "entry.cgi", "minVersion": 1, "maxVersion": 1},
+        "SYNO.Docker.Container": {"path": "entry.cgi", "minVersion": 1, "maxVersion": 1}
+      }
+    },
+    "legacy": {
+      "entry": "404",
+      "query": {
+        "SYNO.API.Auth": {"path": "auth.cgi", "minVersion": 1, "maxVersion": 6},
+        "SYNO.FileStation.List": {"path": "FileStation.cgi", "minVersion": 1, "maxVersion": 2}
+      }
+    },
+    "future": {
+      "entry": {
+        "SYNO.API.Auth": {"path": "entry.cgi", "minVersion": 1, "maxVersion": 7},
+        "SYNO.FileStation.List": {"path": "entry.cgi", "minVersion": 3, "maxVersion": 4}
+      }
+    }
+  },
+  "targets": {
+    "demo": {"inventory":"standard","auth":"ok","checks":{"file.list":"ok","vm.list":"ok","container.list":"ok"}},
+    "missing": {"inventory":"legacy","auth":"ok","checks":{"file.list":"ok"}},
+    "denied": {"inventory":"standard","auth":"ok","checks":{"file.list":"denied","vm.list":"ok","container.list":"ok"}},
+    "auth-failed": {"inventory":"standard","auth":"failed","checks":{}},
+    "unsupported": {"inventory":"future","auth":"ok","checks":{}},
+    "timeout": {"inventory":"standard","auth":"ok","checks":{"file.list":"ok","vm.list":"timeout","container.list":"ok"}},
+    "stopped": {"inventory":"standard","auth":"ok","checks":{"file.list":"ok","vm.list":"ok","container.list":"stopped"}},
+    "partial": {"inventory":"standard","auth":"ok","enabled":["OBSERVE"],"checks":{"vm.list":"incomplete","container.list":"not_configured"}}
+  }
+}

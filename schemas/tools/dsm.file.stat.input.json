@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "checksum": {
+      "anyOf": [
+        {
+          "const": "md5",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Checksum"
+    },
+    "dir_size": {
+      "default": false,
+      "title": "Dir Size",
+      "type": "boolean"
+    },
+    "paths": {
+      "items": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Paths",
+      "type": "array"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "timeout_s": {
+      "default": 60,
+      "exclusiveMinimum": 0,
+      "maximum": 300,
+      "title": "Timeout S",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "paths"
+  ],
+  "title": "StatFiles",
+  "type": "object"
+}

@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "InlineSource": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 1398104,
+          "title": "Content",
+          "type": "string"
+        },
+        "encoding": {
+          "default": "text",
+          "enum": [
+            "text",
+            "base64"
+          ],
+          "title": "Encoding",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inline",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "content"
+      ],
+      "title": "InlineSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conflict_policy": {
+      "default": "fail",
+      "enum": [
+        "fail",
+        "skip",
+        "overwrite"
+      ],
+      "title": "Conflict Policy",
+      "type": "string"
+    },
+    "create_parents": {
+      "default": false,
+      "title": "Create Parents",
+      "type": "boolean"
+    },
+    "dest_dir": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Dest Dir",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "preserve_mtime": {
+      "default": true,
+      "title": "Preserve Mtime",
+      "type": "boolean"
+    },
+    "source": {
+      "$ref": "#/$defs/InlineSource"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "verify": {
+      "default": "md5",
+      "enum": [
+        "md5",
+        "size"
+      ],
+      "title": "Verify",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dest_dir",
+    "name",
+    "source"
+  ],
+  "title": "Upload",
+  "type": "object"
+}

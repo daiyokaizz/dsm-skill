@@ -1,0 +1,11 @@
+id: default-2026.09
+version: "1"
+cpu_pct: 90
+swap_used_pct: 50
+disk_celsius:
+  hdd: [50, 60]
+  ssd: [70, 80]
+  nvme: [70, 80]
+life_remaining_pct: [10, 3]
+volume_used_pct: [85, 95]
+link_mbps: 100

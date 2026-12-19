@@ -1,0 +1,37 @@
+# Local configuration, authentication data and logs
+.env
+.env.*
+*.local.yaml
+*.local.yml
+*.key
+*.pem
+*.p12
+*.pfx
+*.enc
+*.log
+*.jsonl
+*.sqlite*
+*.db
+.dsm-skill-keys/
+.config/
+state/
+audit/
+credentials/
+recon/
+recon-*/
+*.pcap*
+*.har
+# Generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage*
+*.egg-info/
+build/
+dist/
+.DS_Store
+.idea/
+.vscode/

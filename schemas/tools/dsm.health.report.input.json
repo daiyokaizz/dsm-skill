@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "domains": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "system",
+              "storage",
+              "network",
+              "virtualization",
+              "containers"
+            ],
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Domains"
+    },
+    "max_age_s": {
+      "default": 30,
+      "minimum": 0,
+      "title": "Max Age S",
+      "type": "integer"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    }
+  },
+  "title": "HealthQuery",
+  "type": "object"
+}

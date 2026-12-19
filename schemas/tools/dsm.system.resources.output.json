@@ -1,0 +1,745 @@
+{
+  "$defs": {
+    "CPU": {
+      "additionalProperties": false,
+      "properties": {
+        "load_1": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Load 1"
+        },
+        "load_15": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Load 15"
+        },
+        "load_5": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Load 5"
+        },
+        "other_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Other Pct"
+        },
+        "system_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "System Pct"
+        },
+        "total_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Pct"
+        },
+        "user_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "User Pct"
+        }
+      },
+      "required": [
+        "user_pct",
+        "system_pct",
+        "other_pct",
+        "total_pct",
+        "load_1",
+        "load_5",
+        "load_15"
+      ],
+      "title": "CPU",
+      "type": "object"
+    },
+    "Cache": {
+      "additionalProperties": false,
+      "properties": {
+        "age_ms": {
+          "minimum": 0,
+          "title": "Age Ms",
+          "type": "integer"
+        },
+        "hit": {
+          "title": "Hit",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hit",
+        "age_ms"
+      ],
+      "title": "Cache",
+      "type": "object"
+    },
+    "DiskIO": {
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "title": "Device",
+          "type": "string"
+        },
+        "read_bytes_per_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Read Bytes Per S"
+        },
+        "utilization_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Utilization Pct"
+        },
+        "write_bytes_per_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Write Bytes Per S"
+        }
+      },
+      "required": [
+        "device",
+        "read_bytes_per_s",
+        "write_bytes_per_s",
+        "utilization_pct"
+      ],
+      "title": "DiskIO",
+      "type": "object"
+    },
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_ARGUMENT",
+            "TARGET_UNKNOWN",
+            "CONNECTION_FAILED",
+            "TIMEOUT",
+            "AUTH_FAILED",
+            "AUTH_ACCOUNT_BLOCKED",
+            "AUTH_OTP_REQUIRED",
+            "AUTH_PASSWORD_EXPIRED",
+            "AUTH_EXPIRED",
+            "TLS_ERROR",
+            "PERMISSION_DENIED",
+            "POLICY_DENIED",
+            "CONFIRMATION_REQUIRED",
+            "CONFIRMATION_INVALID",
+            "CAPABILITY_UNAVAILABLE",
+            "BUSY",
+            "ALREADY_EXISTS",
+            "NOT_FOUND",
+            "CONFLICT",
+            "READ_ONLY",
+            "QUOTA_EXCEEDED",
+            "IO_ERROR",
+            "NO_SPACE",
+            "API_VERSION_UNSUPPORTED",
+            "DSM_ERROR",
+            "PARTIAL_FAILURE",
+            "INTEGRITY_ERROR",
+            "TRANSFER_INTERRUPTED",
+            "INTERNAL_ERROR"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Details"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "upstream": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Upstream"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Error",
+      "type": "object"
+    },
+    "Memory": {
+      "additionalProperties": false,
+      "properties": {
+        "available_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Available Bytes"
+        },
+        "buffers_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Buffers Bytes"
+        },
+        "cached_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cached Bytes"
+        },
+        "total_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Bytes"
+        },
+        "used_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Used Pct"
+        }
+      },
+      "required": [
+        "total_bytes",
+        "available_bytes",
+        "used_pct",
+        "cached_bytes",
+        "buffers_bytes"
+      ],
+      "title": "Memory",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A-webapi",
+            "A-snmp",
+            "B"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "domain",
+        "tier",
+        "observed_at"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Swap": {
+      "additionalProperties": false,
+      "properties": {
+        "free_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Free Bytes"
+        },
+        "total_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Bytes"
+        }
+      },
+      "required": [
+        "total_bytes",
+        "free_bytes"
+      ],
+      "title": "Swap",
+      "type": "object"
+    },
+    "SystemResources": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu": {
+          "$ref": "#/$defs/CPU"
+        },
+        "disks_io": {
+          "items": {
+            "$ref": "#/$defs/DiskIO"
+          },
+          "title": "Disks Io",
+          "type": "array"
+        },
+        "memory": {
+          "$ref": "#/$defs/Memory"
+        },
+        "network": {
+          "items": {
+            "$ref": "#/$defs/Traffic"
+          },
+          "title": "Network",
+          "type": "array"
+        },
+        "sample_window_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Window S"
+        },
+        "swap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Swap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cpu",
+        "memory",
+        "swap",
+        "disks_io",
+        "network"
+      ],
+      "title": "SystemResources",
+      "type": "object"
+    },
+    "Traffic": {
+      "additionalProperties": false,
+      "properties": {
+        "interface": {
+          "title": "Interface",
+          "type": "string"
+        },
+        "rx_bytes_per_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rx Bytes Per S"
+        },
+        "tx_bytes_per_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tx Bytes Per S"
+        }
+      },
+      "required": [
+        "interface",
+        "rx_bytes_per_s",
+        "tx_bytes_per_s"
+      ],
+      "title": "Traffic",
+      "type": "object"
+    },
+    "Upstream": {
+      "additionalProperties": false,
+      "properties": {
+        "api": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Api"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Code"
+        },
+        "family": {
+          "enum": [
+            "common",
+            "info",
+            "auth",
+            "file_station",
+            "vmm",
+            "docker",
+            "core",
+            "storage",
+            "dsm",
+            "other",
+            "snmp",
+            "http"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Http Status"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/UpstreamItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        }
+      },
+      "required": [
+        "family",
+        "api",
+        "method",
+        "code",
+        "http_status",
+        "items"
+      ],
+      "title": "Upstream",
+      "type": "object"
+    },
+    "UpstreamItem": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "integer"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Path"
+        }
+      },
+      "required": [
+        "code",
+        "path"
+      ],
+      "title": "UpstreamItem",
+      "type": "object"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Warning",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cache": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Cache"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SystemResources"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Observed At"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "request_id": {
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    },
+    "tool": {
+      "title": "Tool",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/Warning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ok",
+    "target",
+    "tool",
+    "request_id",
+    "observed_at",
+    "duration_ms",
+    "data",
+    "error",
+    "warnings",
+    "provenance"
+  ],
+  "title": "ToolResult[SystemResources]",
+  "type": "object"
+}

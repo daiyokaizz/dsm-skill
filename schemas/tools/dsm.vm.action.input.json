@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "power_on",
+        "shutdown",
+        "power_off"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "host_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Host Id"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "vm_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Vm Id",
+      "type": "string"
+    },
+    "wait_s": {
+      "default": 0,
+      "maximum": 300,
+      "minimum": 0,
+      "title": "Wait S",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "vm_id",
+    "action"
+  ],
+  "title": "VMAction",
+  "type": "object"
+}
